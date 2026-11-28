@@ -46,7 +46,16 @@ flowchart LR
 
 ## Quickstart
 
-### 1. Build & Sync Local AI Chats
+### 1. Install & Sync Local AI Chats
+
+**Homebrew (macOS Apple Silicon & Linux x86_64):**
+
+```bash
+brew tap leotyndale/tap
+brew install chat-memory-mcp
+```
+
+**Or build from source:**
 
 ```bash
 git clone https://github.com/leotyndale/chat-memory-mcp.git && cd chat-memory-mcp
