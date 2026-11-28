@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/leotyndale/chat-memory-mcp/actions"><img src="https://img.shields.io/github/actions/workflow/status/leotyndale/chat-memory-mcp/ci.yml?branch=main&style=flat-square" alt="CI"></a>
+  <a href="https://glama.ai/mcp/servers/leotyndale/chat-memory-mcp"><img src="https://glama.ai/mcp/servers/leotyndale/chat-memory-mcp/badges/score.svg" alt="chat-memory-mcp MCP server"></a>
   <img src="https://img.shields.io/badge/rust-2021-F97316?style=flat-square" alt="Rust">
   <img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square" alt="MIT License">
   <a href="README_CN.md"><img src="https://img.shields.io/badge/docs-中文文档-6366F1?style=flat-square" alt="中文文档"></a>
