@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#14192B"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="280" rx="16" fill="url(#bg)"/>
+  <rect x="44" y="42" width="196" height="26" rx="13" fill="#2A1810"/>
+  <text x="142" y="59" text-anchor="middle" fill="#FB923C" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">RUST + SQLITE FTS5 + MCP</text>
+  <text x="44" y="122" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="42" font-weight="800">chat-memory-mcp</text>
+  <text x="44" y="160" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="17">Local-first memory layer unifying Cursor, Antigravity, Codex &amp; ChatGPT</text>
+  <text x="44" y="186" fill="#64748B" font-family="system-ui, sans-serif" font-size="14">Built-in Jieba Chinese/English FTS5 search · Zero cloud upload · Instant MCP stdio server</text>
+
+  <!-- Right Side Source -> Core -> MCP Diagram -->
+  <g transform="translate(595, 44)">
+    <rect x="0" y="0" width="110" height="32" rx="6" fill="#131B2E" stroke="#334155"/>
+    <text x="55" y="20" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="11">Cursor</text>
+    <rect x="0" y="42" width="110" height="32" rx="6" fill="#131B2E" stroke="#334155"/>
+    <text x="55" y="62" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="11">Antigravity</text>
+    <rect x="0" y="84" width="110" height="32" rx="6" fill="#131B2E" stroke="#334155"/>
+    <text x="55" y="104" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="11">Codex</text>
+    <rect x="0" y="126" width="110" height="32" rx="6" fill="#131B2E" stroke="#334155"/>
+    <text x="55" y="146" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="11">ChatGPT ZIP</text>
+
+    <path d="M116 79 L152 79" stroke="url(#rust)" stroke-width="2.5"/>
+    <rect x="158" y="34" width="162" height="90" rx="10" fill="#131B2E" stroke="#FB923C" stroke-width="1.5"/>
+    <text x="239" y="64" text-anchor="middle" fill="#FB923C" font-family="monospace" font-size="12" font-weight="700">SQLite FTS5</text>
+    <text x="239" y="84" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11">Jieba CN + EN</text>
+    <text x="239" y="104" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10">MCP JSON-RPC 2.0</text>
+  </g>
+  <rect x="44" y="226" width="872" height="1" fill="#1E293B"/>
+  <text x="44" y="250" fill="#64748B" font-family="monospace" font-size="12">chat-memory-mcp sync   |   chat-memory-mcp serve   |   MIT License</text>
+</svg>
