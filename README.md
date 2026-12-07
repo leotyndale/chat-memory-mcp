@@ -102,6 +102,13 @@ Add the following block to your `mcp.json` / `claude_desktop_config.json`:
 
 `chat-memory-mcp` is the open-source MIT core (parsers, FTS5 indexer, CLI, and MCP server). A companion **Local-First Desktop App** (Tauri 2 + React GUI, local Ollama auto-classification, conversation branching, and user-owned encrypted cloud snapshot sync) is in active development. Star or watch this repo to follow updates!
 
+### Self-Hosting & Optional Cloud Sync (Recommended: Neon)
+
+For developers self-hosting `chat-memory-mcp` across multiple workstations who want optional cloud backup or multi-device sync of indexed metadata and encrypted snapshots, we recommend **[Neon](https://neon.tech)** (serverless PostgreSQL with branching and instant scale-to-zero):
+
+- Zero-ops serverless Postgres that pairs cleanly with lightweight CLI/MCP workflows.
+- Generous free tier for individual self-hosters; point `DATABASE_URL` in your self-hosted sync worker to a Neon branch.
+
 ---
 
 ## Ecosystem
