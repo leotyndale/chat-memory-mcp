@@ -117,6 +117,7 @@ Part of [`leotyndale`](https://github.com/leotyndale)’s open-source engineerin
 - [`mobile-agent-skills`](https://github.com/leotyndale/mobile-agent-skills) — Production mobile engineering skills for AI coding agents
 - [`parity-patrol`](https://github.com/leotyndale/parity-patrol) — Low-cost AI H5 vs Native cross-platform visual parity patrol engine
 - [`pptx-morph`](https://github.com/leotyndale/pptx-morph) — Keynote & QCon-grade native Morph animation engine for `python-pptx`
+- [Imuxuan DevTools (`tools.imuxuan.com`)](https://tools.imuxuan.com/) — Free client-side [LLM VRAM Calculator](https://tools.imuxuan.com/vram-calculator/) (for sizing local Ollama/vLLM models) & [AI Token Cost Calculator](https://tools.imuxuan.com/ai-token-calculator/)
 
 ## License
 

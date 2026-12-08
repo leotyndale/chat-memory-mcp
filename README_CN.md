@@ -63,6 +63,12 @@ cargo build --release
 
 ---
 
+## 生态工具与在线辅助
+
+- [Imuxuan DevTools（tools.imuxuan.com）](https://tools.imuxuan.com/) — 纯本地零上传开发者工具站，含 [大模型显存 (VRAM) 计算器](https://tools.imuxuan.com/vram-calculator/)（辅助本地 Ollama / vLLM 硬件选型）与 [AI Token 成本计算器](https://tools.imuxuan.com/ai-token-calculator/)。
+
+---
+
 ## 开源协议
 
 MIT © [leotyndale](https://github.com/leotyndale)
