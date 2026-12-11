@@ -16,6 +16,10 @@
 
 Your best architectural decisions, bug fixes, and research notes are scattered across four different AI tools. `chat-memory-mcp` indexes them locally into a single zero-cloud SQLite FTS5 database with built-in **Jieba Chinese + English tokenization**, exposing a standard **Model Context Protocol (MCP)** stdio server so any AI assistant can recall what you already solved weeks ago.
 
+> **MIT Open-Source Core vs. Production & Enterprise Sanitization Kit**
+> - **MIT Open-Source Core (This Repo)**: Local SQLite FTS5 indexer, CLI (`sync` / `search` / `stats`), and MCP stdio server—free forever.
+> - **Production & Enterprise Sanitization Kit**: Need zero-lock hot SQLite snapshot backups across 6 IDEs (`sqlite3.Connection.backup`), 40+ deterministic secret/PII redaction rules (`API keys`, `JWT`, `PEM`, internal IPs/paths), and an OpenSSF SAFE-MCP enterprise audit checklist? Get the ready-to-run [Local-First AI Coding Privacy & Sanitization Kit](https://tools.imuxuan.com/chat-memory/?utm_source=github&utm_medium=readme&utm_campaign=chat-memory-mcp).
+
 ---
 
 ## Why `chat-memory-mcp`?
