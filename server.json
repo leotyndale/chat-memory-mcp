@@ -2,11 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.leotyndale/chat-memory-mcp",
   "title": "Chat Memory MCP",
-  "description": "Local-first Rust CLI & MCP Server that unifies Cursor, Antigravity, Codex, and ChatGPT history into one SQLite FTS5 (CN/EN) memory layer.",
+  "description": "Local-first Rust CLI & MCP server unifying Cursor, Codex, Antigravity & ChatGPT in SQLite FTS5.",
   "version": "0.1.0",
   "websiteUrl": "https://tools.imuxuan.com/chat-memory/",
   "repository": {
-    "type": "git",
-    "url": "https://github.com/leotyndale/chat-memory-mcp.git"
+    "url": "https://github.com/leotyndale/chat-memory-mcp",
+    "source": "github"
   }
 }
