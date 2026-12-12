@@ -1,6 +1,8 @@
-use chat_memory_mcp::importers::{antigravity, chatgpt, codex};
+use chat_memory_mcp::importers::{antigravity, chatgpt, codex, cursor};
 use chat_memory_mcp::mcp::handle_json_line;
+use chat_memory_mcp::model::{ParsedConversation, ParsedMessage};
 use chat_memory_mcp::MemoryStore;
+use rusqlite::Connection;
 use serde_json::{json, Value};
 use std::io::Write;
 use tempfile::TempDir;
@@ -120,4 +122,114 @@ fn indexes_synthetic_chatgpt_antigravity_codex_and_serves_mcp() {
     assert!(stats_text.contains("chatgpt"));
     assert!(stats_text.contains("antigravity"));
     assert!(stats_text.contains("codex"));
+}
+
+#[test]
+fn bm25_ranks_title_match_above_equal_body_match() {
+    let mut store = MemoryStore::open_in_memory().unwrap();
+
+    let body_match = ParsedConversation {
+        source: "codex".into(),
+        external_id: "body-hit".into(),
+        title: "alpha beta gamma".into(),
+        activity_at: "2026-12-12T00:00:00Z".into(),
+        project_hint: None,
+        messages: vec![ParsedMessage {
+            role: "user".into(),
+            content: "quasar delta epsilon".into(),
+            created_at: "2026-12-12T00:00:00Z".into(),
+        }],
+    };
+    let title_match = ParsedConversation {
+        source: "codex".into(),
+        external_id: "title-hit".into(),
+        title: "quasar beta gamma".into(),
+        activity_at: "2026-12-12T00:00:01Z".into(),
+        project_hint: None,
+        messages: vec![ParsedMessage {
+            role: "user".into(),
+            content: "alpha delta epsilon".into(),
+            created_at: "2026-12-12T00:00:01Z".into(),
+        }],
+    };
+    // Insert a few background docs so IDF stays negative and well-conditioned.
+    for i in 0..4 {
+        store
+            .upsert_conversation(&ParsedConversation {
+                source: "codex".into(),
+                external_id: format!("bg-{i}"),
+                title: "unrelated topic notes".into(),
+                activity_at: "2026-12-12T00:00:02Z".into(),
+                project_hint: None,
+                messages: vec![ParsedMessage {
+                    role: "user".into(),
+                    content: "filler content words".into(),
+                    created_at: "2026-12-12T00:00:02Z".into(),
+                }],
+            })
+            .unwrap();
+    }
+    store.upsert_conversation(&body_match).unwrap();
+    store.upsert_conversation(&title_match).unwrap();
+
+    for filter in [None, Some("codex")] {
+        let hits = store.search("quasar", filter, 10).unwrap();
+        assert_eq!(hits.len(), 2);
+        assert_eq!(hits[0].title, "quasar beta gamma");
+        assert_eq!(hits[1].title, "alpha beta gamma");
+        // FTS5 bm25() returns negative scores (more negative = better match).
+        // With Okapi BM25 (k1=1.2) and weights (0.0, 3.0, 1.0), a single title hit (f=3)
+        // scores (3*2.2)/(3+1.2) ≈ 1.571x of a single body hit (f=1), vs 1.0x under the old bug.
+        assert!(
+            hits[0].score < hits[1].score * 1.5,
+            "expected title match ({}) to strongly outrank body match ({})",
+            hits[0].score,
+            hits[1].score
+        );
+    }
+}
+
+#[test]
+fn cursor_importer_reads_uncheckpointed_wal_frames() {
+    let dir = TempDir::new().unwrap();
+    let db_path = dir.path().join("state.vscdb");
+
+    let writer = Connection::open(&db_path).unwrap();
+    writer
+        .execute_batch(
+            "PRAGMA journal_mode = WAL;
+             PRAGMA wal_autocheckpoint = 0;
+             CREATE TABLE ItemTable (key TEXT PRIMARY KEY, value BLOB);",
+        )
+        .unwrap();
+    let payload = json!({
+        "composerId": "wal-conv-1",
+        "name": "WAL Sidecar Test",
+        "conversation": [
+            {"type": 1, "text": "Does Cursor WAL recovery work?"},
+            {"type": 2, "text": "Yes, copying the -wal sidecar preserves uncheckpointed turns."}
+        ]
+    })
+    .to_string();
+    writer
+        .execute(
+            "INSERT INTO ItemTable (key, value) VALUES (?1, ?2)",
+            ["composerData:wal-conv-1", payload.as_str()],
+        )
+        .unwrap();
+
+    // Ensure the committed row currently lives in the -wal file while writer stays open.
+    let wal_path = dir.path().join("state.vscdb-wal");
+    assert!(
+        wal_path.exists() && std::fs::metadata(&wal_path).unwrap().len() > 0,
+        "expected non-empty -wal sidecar"
+    );
+
+    let convs = cursor::read_cursor_db(&db_path).unwrap();
+    assert_eq!(convs.len(), 1);
+    assert_eq!(convs[0].external_id, "wal-conv-1");
+    assert_eq!(convs[0].title, "WAL Sidecar Test");
+    assert_eq!(convs[0].messages.len(), 2);
+
+    drop(writer);
 }

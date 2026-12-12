@@ -143,15 +143,17 @@ impl MemoryStore {
             return Ok(Vec::new());
         };
         let limit = limit.clamp(1, 50) as i64;
+        // Column 0 (conversation_id) is UNINDEXED, so FTS5 bm25() weights align as
+        // (conversation_id=0.0, title_tokens=3.0, body_tokens=1.0).
         let sql = if source_filter.is_some() {
-            "SELECT c.id, c.source, c.title, c.activity_at, c.project_hint, c.raw_preview, bm25(conversation_fts, 3.0, 1.0) AS rank
+            "SELECT c.id, c.source, c.title, c.activity_at, c.project_hint, c.raw_preview, bm25(conversation_fts, 0.0, 3.0, 1.0) AS rank
              FROM conversation_fts
              JOIN conversation c ON c.id = conversation_fts.conversation_id
              WHERE conversation_fts MATCH ?1 AND c.source = ?2
              ORDER BY rank ASC
              LIMIT ?3"
         } else {
-            "SELECT c.id, c.source, c.title, c.activity_at, c.project_hint, c.raw_preview, bm25(conversation_fts, 3.0, 1.0) AS rank
+            "SELECT c.id, c.source, c.title, c.activity_at, c.project_hint, c.raw_preview, bm25(conversation_fts, 0.0, 3.0, 1.0) AS rank
              FROM conversation_fts
              JOIN conversation c ON c.id = conversation_fts.conversation_id
              WHERE conversation_fts MATCH ?1

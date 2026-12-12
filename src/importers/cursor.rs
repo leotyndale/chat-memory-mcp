@@ -8,10 +8,26 @@ use std::path::{Path, PathBuf};
 
 pub fn read_cursor_db(path: &Path) -> Result<Vec<ParsedConversation>> {
     let copy = std::env::temp_dir().join(format!("chat-memory-cursor-{}.vscdb", uuid::Uuid::new_v4()));
+    let copy_wal = sidecar_path(&copy, "-wal");
+    let copy_shm = sidecar_path(&copy, "-shm");
+
     std::fs::copy(path, &copy)?;
+    let src_wal = sidecar_path(path, "-wal");
+    if src_wal.exists() {
+        let _ = std::fs::copy(&src_wal, &copy_wal);
+    }
+
     let result = read_copy(&copy);
     let _ = std::fs::remove_file(&copy);
+    let _ = std::fs::remove_file(&copy_wal);
+    let _ = std::fs::remove_file(&copy_shm);
     result
+}
+
+fn sidecar_path(path: &Path, suffix: &str) -> PathBuf {
+    let mut os = path.as_os_str().to_os_string();
+    os.push(suffix);
+    PathBuf::from(os)
 }
 
 fn cell_bytes(row: &rusqlite::Row, index: usize) -> rusqlite::Result<Vec<u8>> {
@@ -26,7 +42,10 @@ fn cell_text(row: &rusqlite::Row, index: usize) -> rusqlite::Result<String> {
 }
 
 fn read_copy(path: &Path) -> Result<Vec<ParsedConversation>> {
-    let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    // Open our private temp copy read-write when possible so SQLite can replay
+    // copied -wal frames and rebuild -shm safely without touching Cursor's live DB.
+    let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)
+        .or_else(|_| Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY))?;
     let mut found = Vec::new();
     for table in ["ItemTable", "cursorDiskKV"] {
         if !table_exists(&conn, table)? {
