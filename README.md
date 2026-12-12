@@ -19,6 +19,7 @@ Your best architectural decisions, bug fixes, and research notes are scattered a
 > **MIT Open-Source Core vs. Production & Enterprise Sanitization Kit**
 > - **MIT Open-Source Core (This Repo)**: Local SQLite FTS5 indexer, CLI (`sync` / `search` / `stats`), and MCP stdio server—free forever.
 > - **Production & Enterprise Sanitization Kit**: Need zero-lock hot SQLite snapshot backups across 6 IDEs (`sqlite3.Connection.backup`), 40+ deterministic secret/PII redaction rules (`API keys`, `JWT`, `PEM`, internal IPs/paths), and an OpenSSF SAFE-MCP enterprise audit checklist? Get the ready-to-run [Local-First AI Coding Privacy & Sanitization Kit](https://tools.imuxuan.com/chat-memory/?utm_source=github&utm_medium=readme&utm_campaign=chat-memory-mcp).
+> - **B2B 72h Async Architecture & SAFE-MCP Audit**: Need an independent written architecture review covering AI Coding secret-leak gates, on-device inference, or mobile/cross-platform bottlenecks (non-compete teams only)? See [me.imuxuan.com/audit](https://me.imuxuan.com/audit/).
 
 ---
 

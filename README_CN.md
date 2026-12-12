@@ -14,6 +14,8 @@
 
 我们在不同 AI 工具里沉淀过大量架构决策、排错经验与调研结论，但彼此割裂、无法互相检索。`chat-memory-mcp` 在完全不上传云端的前提下，将本机多源对话一键归并至单一 SQLite FTS5 数据库，内置 **Jieba 中文分词 + 二元切片**与 BM25 排序，并通过标准 **MCP（Model Context Protocol）** stdio 协议直接回喂给 Cursor、Antigravity 或 Claude Desktop。
 
+> **团队级 AI Coding 安全门控与 72h 异步架构审计**：如需面向研发团队落地 SAFE-MCP 防密钥/PII 泄密门控、端侧 AI 推理优化或移动端性能诊断（仅限非竞业团队，脱敏交付），详见 [me.imuxuan.com/audit](https://me.imuxuan.com/audit/)。
+
 ---
 
 ## 核心特性
